@@ -43,7 +43,41 @@ message MessageSend {
 message FeeParams {
   // send_fee: is the fee amount (in uCNPY) for Message Send
   uint64 send_fee = 1; // @gotags: json:"sendFee"
+  // vote_fee: is the fee amount for Endorse transaction
+  uint64 vote_fee = 2; // @gotags: json:"voteFee"
+  // register_fee: is the fee amount for Register transaction
+  uint64 register_fee = 3; // @gotags: json:"registerFee"
   // NO CONFLICT STARTING AT FIELD = 14
+}
+
+// MessageEndorse allows a user to endorse another user's reputation on-chain
+// This is the core social transaction - building trust through peer validation
+message MessageEndorse {
+  // from_address: the endorser who is vouching for someone
+  bytes from_address = 1; // @gotags: json:"fromAddress"
+  // to_address: the user being endorsed
+  bytes to_address = 2; // @gotags: json:"toAddress"
+  // score: endorsement score 1-5 (1=poor, 5=excellent)
+  uint64 score = 3;
+  // skill_tag: categorizes the endorsement (e.g. "coding", "design", "trading")
+  string skill_tag = 4; // @gotags: json:"skillTag"
+}
+
+// MessageRegister allows a new user to register their profile on-chain
+message MessageRegister {
+  // from_address: the user registering
+  bytes from_address = 1; // @gotags: json:"fromAddress"
+  // display_name: human-readable name
+  string display_name = 2; // @gotags: json:"displayName"
+  // bio: short description
+  string bio = 3;
+}
+
+// MessageFaucet is a test-only transaction that mints tokens to any address
+message MessageFaucet {
+  bytes signer_address = 1;
+  bytes recipient_address = 2;
+  uint64 amount = 3;
 }
 
 // A Signature is a digital signature is a cryptographic "fingerprint" created with a private key,
@@ -53,25 +87,4 @@ message Signature {
   bytes public_key = 1; // @gotags: json:"publicKey"
   // signature: the bytes of the signature output from a private key which may be verified with the message and public
   bytes signature = 2;
-}
-
-// Example: MessageReward mints tokens to a recipient
-message MessageReward {
-  // admin_address: the admin authorizing the reward
-  bytes admin_address = 1; // @gotags: json:"adminAddress"
-  // recipient_address: who receives the reward
-  bytes recipient_address = 2; // @gotags: json:"recipientAddress"
-  // amount: tokens to mint
-  uint64 amount = 3;
-}
-
-// MessageFaucet is a test-only transaction that mints tokens to any address
-// No balance check required - just mints tokens for testing purposes
-message MessageFaucet {
-  // signer_address: the address signing this transaction (for auth)
-  bytes signer_address = 1; // @gotags: json:"signerAddress"
-  // recipient_address: who receives the tokens
-  bytes recipient_address = 2; // @gotags: json:"recipientAddress"
-  // amount: tokens to mint
-  uint64 amount = 3;
 }
