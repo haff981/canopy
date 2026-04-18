@@ -10,6 +10,14 @@ message Account {
   bytes address = 1;
   // amount: the balance of funds the account has
   uint64 amount = 2;
+  // reputation_score: accumulated reputation from endorsements
+  uint64 reputation_score = 3; // @gotags: json:"reputationScore"
+  // endorsement_count: number of endorsements received
+  uint64 endorsement_count = 4; // @gotags: json:"endorsementCount"
+  // display_name: registered display name
+  string display_name = 5; // @gotags: json:"displayName"
+  // bio: short profile description
+  string bio = 6;
   // NOTE: CAN EXTEND FUNCTIONALITY BY ADDING ADDITIONAL FIELDS
 }
 
